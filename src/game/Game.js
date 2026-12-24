@@ -6,7 +6,15 @@ import { PhysicsWorld } from './Physics.js'
 import { ParticleSystem } from './Particles.js'
 import { SoundManager } from './SoundManager.js'
 import { GameUI } from './UI.js'
+// Google Analytics event tracking through Google Tag Manager
+function trackEvent(eventName, eventData = {}) {
+  window.dataLayer = window.dataLayer || []
 
+  window.dataLayer.push({
+    event: eventName,
+    ...eventData,
+  })
+}
 export class Game {
   constructor(rootElement) {
     this.rootElement = rootElement
@@ -683,6 +691,9 @@ export class Game {
   startGame() {
     if (this.started) return
     this.started = true
+    trackEvent('game_start', {
+  game_name: 'fruit_merge',
+})
     this.sound.unlock()
     this.ui.setGameStarted(true)
 
@@ -724,6 +735,11 @@ export class Game {
     this.ui.setDropEnabled(false)
 
     this.spawnFruit(this.dropX, GAME_CONFIG.dropY, this.currentLevel, false)
+    trackEvent('fruit_drop', {
+  game_name: 'fruit_merge',
+  fruit_level: this.currentLevel,
+  score: this.score,
+})
     this.sound.playDrop()
 
     this.currentLevel = this.nextLevel
@@ -771,7 +787,12 @@ export class Game {
 
       const newFruit = this.spawnFruit(midX, midY, newLevel, true)
       const data = FRUITS[newLevel]
-
+      trackEvent('fruit_merge', {
+  game_name: 'fruit_merge',
+  fruit_level: newLevel,
+  fruit_name: data.name,
+  points_earned: data.points,
+})
       this.particles.emitMergeBurst(
         newFruit.body.position.x,
         newFruit.body.position.y,
@@ -793,17 +814,26 @@ export class Game {
     }
   }
 
-  addScore(points, matterX, matterY, color) {
-    this.score += points
-    if (this.score > this.bestScore) {
-      this.bestScore = this.score
-      localStorage.setItem(GAME_CONFIG.storageKeys.bestScore, String(this.bestScore))
-    }
-    this.ui.updateScore(this.score, this.bestScore, true)
+addScore(points, matterX, matterY, color) {
+  this.score += points
 
-    const { x, y } = this.projectToScreenPercent(matterX, matterY)
-    this.ui.spawnFloatingScore(x, y, points, color)
+  if (this.score > this.bestScore) {
+    this.bestScore = this.score
+    localStorage.setItem(GAME_CONFIG.storageKeys.bestScore, String(this.bestScore))
   }
+
+  trackEvent('score_updated', {
+    game_name: 'fruit_merge',
+    score: this.score,
+    best_score: this.bestScore,
+    points_earned: points,
+  })
+
+  this.ui.updateScore(this.score, this.bestScore, true)
+
+  const { x, y } = this.projectToScreenPercent(matterX, matterY)
+  this.ui.spawnFloatingScore(x, y, points, color)
+}
 
   checkGameOver(deltaMs) {
     let overflowDetected = false
@@ -843,16 +873,25 @@ export class Game {
     }
   }
 
-  triggerGameOver() {
-    if (this.gameOver) return
-    this.gameOver = true
-    this.canDrop = false
-    this.sound.setGameOver(true)
-    this.sound.playGameOver()
+triggerGameOver() {
+  if (this.gameOver) return
 
-    const isNewRecord = this.score > 0 && this.score > this.sessionInitialBest
-    this.ui.showGameOver(this.score, this.bestScore, isNewRecord)
-  }
+  this.gameOver = true
+  this.canDrop = false
+  this.sound.setGameOver(true)
+  this.sound.playGameOver()
+
+  const isNewRecord = this.score > 0 && this.score > this.sessionInitialBest
+
+  trackEvent('game_over', {
+    game_name: 'fruit_merge',
+    final_score: this.score,
+    best_score: this.bestScore,
+    is_new_record: isNewRecord,
+  })
+
+  this.ui.showGameOver(this.score, this.bestScore, isNewRecord)
+}
 
   togglePause() {
     if (!this.started || this.gameOver) return
@@ -870,45 +909,56 @@ export class Game {
     const enabled = this.sound.toggleMusic()
     this.ui.setMusicState(enabled)
   }
+reset() {
+  const previousScore = this.score
+  const wasStarted = this.started
 
-  reset() {
-    for (const fruit of this.fruits.values()) {
-      fruit.dispose(this.scene)
-    }
-    this.fruits.clear()
-    this.physics.reset()
-    this.particles.clear()
-    this.ui.clearFloatingScores()
-
-    if (this.dropCooldownTimer) {
-      clearTimeout(this.dropCooldownTimer)
-      this.dropCooldownTimer = null
-    }
-    this.score = 0
-    this.sessionInitialBest = this.bestScore
-    this.gameOver = false
-    this.paused = false
-    this.canDrop = true
-    this.lastDropTime = 0
-    this.dangerTimerMs = 0
-    this.activeTouchPointerId = null
-
-    this.currentLevel = pickRandomSpawnLevel()
-    this.nextLevel = pickRandomSpawnLevel()
-    this.dropX = GAME_CONFIG.width / 2
-
-    this.sound.setGameOver(false)
-    this.sound.setPaused(false)
-
-    this.ui.hideGameOver()
-    this.ui.setPaused(false)
-    this.ui.updateScore(this.score, this.bestScore, false)
-    this.ui.updateNextFruit(this.nextLevel)
-    this.ui.resetUnlocked(Math.max(this.currentLevel, this.nextLevel))
-    this.updateDangerLineVisual(0)
-
-    this.buildPreviewFruit()
+  if (wasStarted) {
+    trackEvent('game_restart', {
+      game_name: 'fruit_merge',
+      previous_score: previousScore,
+      best_score: this.bestScore,
+    })
   }
+
+  for (const fruit of this.fruits.values()) {
+    fruit.dispose(this.scene)
+  }
+  this.fruits.clear()
+  this.physics.reset()
+  this.particles.clear()
+  this.ui.clearFloatingScores()
+
+  if (this.dropCooldownTimer) {
+    clearTimeout(this.dropCooldownTimer)
+    this.dropCooldownTimer = null
+  }
+
+  this.score = 0
+  this.sessionInitialBest = this.bestScore
+  this.gameOver = false
+  this.paused = false
+  this.canDrop = true
+  this.lastDropTime = 0
+  this.dangerTimerMs = 0
+  this.activeTouchPointerId = null
+
+  this.currentLevel = pickRandomSpawnLevel()
+  this.nextLevel = pickRandomSpawnLevel()
+  this.dropX = GAME_CONFIG.width / 2
+
+  this.sound.setGameOver(false)
+  this.sound.setPaused(false)
+
+  this.ui.hideGameOver()
+  this.ui.setPaused(false)
+  this.ui.updateScore(this.score, this.bestScore, false)
+  this.ui.updateNextFruit(this.nextLevel)
+  this.ui.resetUnlocked(Math.max(this.currentLevel, this.nextLevel))
+  this.updateDangerLineVisual(0)
+
+  this.buildPreviewFruit()
+}
 
   animateEnvironment(nowMs) {
     const t = nowMs * 0.001
