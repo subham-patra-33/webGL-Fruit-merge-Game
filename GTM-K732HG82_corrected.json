@@ -1,0 +1,618 @@
+{
+    "exportFormatVersion": 2,
+    "exportTime": "2026-12-24 12:13:26",
+    "containerVersion": {
+        "path": "accounts/6440132614/containers/329222621/versions/0",
+        "accountId": "6440132614",
+        "containerId": "329222621",
+        "containerVersionId": "0",
+        "container": {
+            "path": "accounts/6440132614/containers/329222621",
+            "accountId": "6440132614",
+            "containerId": "329222621",
+            "name": "Fruitmerge",
+            "publicId": "GTM-K732HG82",
+            "usageContext": [
+                "WEB"
+            ],
+            "fingerprint": "1798013367997",
+            "tagManagerUrl": "https://tagmanager.google.com/#/container/accounts/6440132614/containers/329222621/workspaces?apiLink=container",
+            "features": {
+                "supportUserPermissions": true,
+                "supportEnvironments": true,
+                "supportWorkspaces": true,
+                "supportGtagConfigs": false,
+                "supportBuiltInVariables": true,
+                "supportClients": false,
+                "supportFolders": true,
+                "supportTags": true,
+                "supportTemplates": true,
+                "supportTriggers": true,
+                "supportVariables": true,
+                "supportVersions": true,
+                "supportZones": true,
+                "supportTransformations": false
+            },
+            "tagIds": [
+                "GTM-K732HG82",
+                "G-LCWMQXEFQT"
+            ]
+        },
+        "tag": [
+            {
+                "accountId": "6440132614",
+                "containerId": "329222621",
+                "tagId": "1",
+                "name": "Google Analytics G-LCWMQXEFQT",
+                "type": "dest_ga",
+                "parameter": [
+                    {
+                        "type": "TEMPLATE",
+                        "key": "destinationId",
+                        "value": "G-LCWMQXEFQT"
+                    },
+                    {
+                        "type": "BOOLEAN",
+                        "key": "ignoreDupeGtagConfigCalls",
+                        "value": "true"
+                    }
+                ],
+                "fingerprint": "1798013368013",
+                "firingTriggerId": [
+                    "2147479573"
+                ],
+                "consentSettings": {
+                    "consentStatus": "NOT_SET"
+                }
+            },
+            {
+                "accountId": "6440132614",
+                "containerId": "329222621",
+                "tagId": "7",
+                "name": "GA4 - Fruit Merge",
+                "type": "gaawe",
+                "paused": true,
+                "parameter": [
+                    {
+                        "type": "BOOLEAN",
+                        "key": "sendEcommerceData",
+                        "value": "false"
+                    },
+                    {
+                        "type": "TEMPLATE",
+                        "key": "eventName",
+                        "value": "fruit_merge"
+                    },
+                    {
+                        "type": "TEMPLATE",
+                        "key": "measurementIdOverride",
+                        "value": "G-NH7WW34X8S"
+                    }
+                ],
+                "fingerprint": "1798112788668",
+                "firingTriggerId": [
+                    "9"
+                ],
+                "tagFiringOption": "ONCE_PER_EVENT",
+                "monitoringMetadata": {
+                    "type": "MAP"
+                },
+                "consentSettings": {
+                    "consentStatus": "NOT_SET"
+                }
+            },
+            {
+                "accountId": "6440132614",
+                "containerId": "329222621",
+                "tagId": "10",
+                "name": "GA4 - Event - game_start",
+                "type": "gaawe",
+                "parameter": [
+                    {
+                        "type": "BOOLEAN",
+                        "key": "sendEcommerceData",
+                        "value": "false"
+                    },
+                    {
+                        "type": "TEMPLATE",
+                        "key": "eventName",
+                        "value": "game_start"
+                    },
+                    {
+                        "type": "TEMPLATE",
+                        "key": "measurementIdOverride",
+                        "value": "G-NH7WW34X8S"
+                    }
+                ],
+                "fingerprint": "1798111545566",
+                "firingTriggerId": [
+                    "17"
+                ],
+                "tagFiringOption": "ONCE_PER_EVENT",
+                "monitoringMetadata": {
+                    "type": "MAP"
+                },
+                "consentSettings": {
+                    "consentStatus": "NOT_SET"
+                }
+            },
+            {
+                "accountId": "6440132614",
+                "containerId": "329222621",
+                "tagId": "11",
+                "name": "Google Analytics G-NH7WW34X8S",
+                "type": "dest_ga",
+                "parameter": [
+                    {
+                        "type": "TEMPLATE",
+                        "key": "destinationId",
+                        "value": "G-NH7WW34X8S"
+                    }
+                ],
+                "fingerprint": "1798111545833",
+                "firingTriggerId": [
+                    "2147479573"
+                ],
+                "consentSettings": {
+                    "consentStatus": "NOT_SET"
+                }
+            },
+            {
+                "accountId": "6440132614",
+                "containerId": "329222621",
+                "tagId": "12",
+                "name": "GA4 - Event - fruit_drop",
+                "type": "gaawe",
+                "parameter": [
+                    {
+                        "type": "BOOLEAN",
+                        "key": "sendEcommerceData",
+                        "value": "false"
+                    },
+                    {
+                        "type": "TEMPLATE",
+                        "key": "eventName",
+                        "value": "fruit_drop"
+                    },
+                    {
+                        "type": "TEMPLATE",
+                        "key": "measurementIdOverride",
+                        "value": "G-NH7WW34X8S"
+                    }
+                ],
+                "fingerprint": "1798113488050",
+                "firingTriggerId": [
+                    "9"
+                ],
+                "tagFiringOption": "ONCE_PER_EVENT",
+                "monitoringMetadata": {
+                    "type": "MAP"
+                },
+                "consentSettings": {
+                    "consentStatus": "NOT_SET"
+                }
+            },
+            {
+                "accountId": "6440132614",
+                "containerId": "329222621",
+                "tagId": "13",
+                "name": "GA4 - Event - fruit_merge",
+                "type": "gaawe",
+                "parameter": [
+                    {
+                        "type": "BOOLEAN",
+                        "key": "sendEcommerceData",
+                        "value": "false"
+                    },
+                    {
+                        "type": "TEMPLATE",
+                        "key": "eventName",
+                        "value": "fruit_merge"
+                    },
+                    {
+                        "type": "TEMPLATE",
+                        "key": "measurementIdOverride",
+                        "value": "G-NH7WW34X8S"
+                    }
+                ],
+                "fingerprint": "1798113560967",
+                "firingTriggerId": [
+                    "18"
+                ],
+                "tagFiringOption": "ONCE_PER_EVENT",
+                "monitoringMetadata": {
+                    "type": "MAP"
+                },
+                "consentSettings": {
+                    "consentStatus": "NOT_SET"
+                }
+            },
+            {
+                "accountId": "6440132614",
+                "containerId": "329222621",
+                "tagId": "14",
+                "name": "GA4 - Event - score_updated",
+                "type": "gaawe",
+                "parameter": [
+                    {
+                        "type": "BOOLEAN",
+                        "key": "sendEcommerceData",
+                        "value": "false"
+                    },
+                    {
+                        "type": "TEMPLATE",
+                        "key": "eventName",
+                        "value": "score_updated"
+                    },
+                    {
+                        "type": "TEMPLATE",
+                        "key": "measurementIdOverride",
+                        "value": "G-NH7WW34X8S"
+                    }
+                ],
+                "fingerprint": "1798112497737",
+                "firingTriggerId": [
+                    "19"
+                ],
+                "tagFiringOption": "ONCE_PER_EVENT",
+                "monitoringMetadata": {
+                    "type": "MAP"
+                },
+                "consentSettings": {
+                    "consentStatus": "NOT_SET"
+                }
+            },
+            {
+                "accountId": "6440132614",
+                "containerId": "329222621",
+                "tagId": "15",
+                "name": "GA4 - Event - game_over",
+                "type": "gaawe",
+                "parameter": [
+                    {
+                        "type": "BOOLEAN",
+                        "key": "sendEcommerceData",
+                        "value": "false"
+                    },
+                    {
+                        "type": "TEMPLATE",
+                        "key": "eventName",
+                        "value": "game_over"
+                    },
+                    {
+                        "type": "TEMPLATE",
+                        "key": "measurementIdOverride",
+                        "value": "G-NH7WW34X8S"
+                    }
+                ],
+                "fingerprint": "1798111962723",
+                "firingTriggerId": [
+                    "20"
+                ],
+                "tagFiringOption": "ONCE_PER_EVENT",
+                "monitoringMetadata": {
+                    "type": "MAP"
+                },
+                "consentSettings": {
+                    "consentStatus": "NOT_SET"
+                }
+            },
+            {
+                "accountId": "6440132614",
+                "containerId": "329222621",
+                "tagId": "16",
+                "name": "GA4 - Event - game_restart",
+                "type": "gaawe",
+                "parameter": [
+                    {
+                        "type": "BOOLEAN",
+                        "key": "sendEcommerceData",
+                        "value": "false"
+                    },
+                    {
+                        "type": "TEMPLATE",
+                        "key": "eventName",
+                        "value": "game_restart"
+                    },
+                    {
+                        "type": "TEMPLATE",
+                        "key": "measurementIdOverride",
+                        "value": "G-NH7WW34X8S"
+                    }
+                ],
+                "fingerprint": "1798112017627",
+                "firingTriggerId": [
+                    "21"
+                ],
+                "tagFiringOption": "ONCE_PER_EVENT",
+                "monitoringMetadata": {
+                    "type": "MAP"
+                },
+                "consentSettings": {
+                    "consentStatus": "NOT_SET"
+                }
+            }
+        ],
+        "trigger": [
+            {
+                "accountId": "6440132614",
+                "containerId": "329222621",
+                "triggerId": "9",
+                "name": "CE - fruit_drop",
+                "type": "CUSTOM_EVENT",
+                "customEventFilter": [
+                    {
+                        "type": "EQUALS",
+                        "parameter": [
+                            {
+                                "type": "TEMPLATE",
+                                "key": "arg0",
+                                "value": "{{_event}}"
+                            },
+                            {
+                                "type": "TEMPLATE",
+                                "key": "arg1",
+                                "value": "fruit_drop"
+                            }
+                        ]
+                    }
+                ],
+                "fingerprint": "1798113442825"
+            },
+            {
+                "accountId": "6440132614",
+                "containerId": "329222621",
+                "triggerId": "17",
+                "name": "CE - game_start",
+                "type": "CUSTOM_EVENT",
+                "customEventFilter": [
+                    {
+                        "type": "EQUALS",
+                        "parameter": [
+                            {
+                                "type": "TEMPLATE",
+                                "key": "arg0",
+                                "value": "{{_event}}"
+                            },
+                            {
+                                "type": "TEMPLATE",
+                                "key": "arg1",
+                                "value": "game_start"
+                            }
+                        ]
+                    }
+                ],
+                "fingerprint": "1798113442826"
+            },
+            {
+                "accountId": "6440132614",
+                "containerId": "329222621",
+                "triggerId": "18",
+                "name": "CE - fruit_merge",
+                "type": "CUSTOM_EVENT",
+                "customEventFilter": [
+                    {
+                        "type": "EQUALS",
+                        "parameter": [
+                            {
+                                "type": "TEMPLATE",
+                                "key": "arg0",
+                                "value": "{{_event}}"
+                            },
+                            {
+                                "type": "TEMPLATE",
+                                "key": "arg1",
+                                "value": "fruit_merge"
+                            }
+                        ]
+                    }
+                ],
+                "fingerprint": "1798113442827"
+            },
+            {
+                "accountId": "6440132614",
+                "containerId": "329222621",
+                "triggerId": "19",
+                "name": "CE - score_updated",
+                "type": "CUSTOM_EVENT",
+                "customEventFilter": [
+                    {
+                        "type": "EQUALS",
+                        "parameter": [
+                            {
+                                "type": "TEMPLATE",
+                                "key": "arg0",
+                                "value": "{{_event}}"
+                            },
+                            {
+                                "type": "TEMPLATE",
+                                "key": "arg1",
+                                "value": "score_updated"
+                            }
+                        ]
+                    }
+                ],
+                "fingerprint": "1798113442828"
+            },
+            {
+                "accountId": "6440132614",
+                "containerId": "329222621",
+                "triggerId": "20",
+                "name": "CE - game_over",
+                "type": "CUSTOM_EVENT",
+                "customEventFilter": [
+                    {
+                        "type": "EQUALS",
+                        "parameter": [
+                            {
+                                "type": "TEMPLATE",
+                                "key": "arg0",
+                                "value": "{{_event}}"
+                            },
+                            {
+                                "type": "TEMPLATE",
+                                "key": "arg1",
+                                "value": "game_over"
+                            }
+                        ]
+                    }
+                ],
+                "fingerprint": "1798113442829"
+            },
+            {
+                "accountId": "6440132614",
+                "containerId": "329222621",
+                "triggerId": "21",
+                "name": "CE - game_restart",
+                "type": "CUSTOM_EVENT",
+                "customEventFilter": [
+                    {
+                        "type": "EQUALS",
+                        "parameter": [
+                            {
+                                "type": "TEMPLATE",
+                                "key": "arg0",
+                                "value": "{{_event}}"
+                            },
+                            {
+                                "type": "TEMPLATE",
+                                "key": "arg1",
+                                "value": "game_restart"
+                            }
+                        ]
+                    }
+                ],
+                "fingerprint": "1798113442830"
+            }
+        ],
+        "builtInVariable": [
+            {
+                "accountId": "6440132614",
+                "containerId": "329222621",
+                "type": "PAGE_URL",
+                "name": "Page URL"
+            },
+            {
+                "accountId": "6440132614",
+                "containerId": "329222621",
+                "type": "PAGE_HOSTNAME",
+                "name": "Page Hostname"
+            },
+            {
+                "accountId": "6440132614",
+                "containerId": "329222621",
+                "type": "PAGE_PATH",
+                "name": "Page Path"
+            },
+            {
+                "accountId": "6440132614",
+                "containerId": "329222621",
+                "type": "REFERRER",
+                "name": "Referrer"
+            },
+            {
+                "accountId": "6440132614",
+                "containerId": "329222621",
+                "type": "EVENT",
+                "name": "Event"
+            }
+        ],
+        "fingerprint": "1798114406581",
+        "tagManagerUrl": "https://tagmanager.google.com/#/versions/accounts/6440132614/containers/329222621/versions/0?apiLink=version",
+        "gtagConfig": [
+            {
+                "accountId": "6440132614",
+                "containerId": "329222621",
+                "gtagConfigId": "2",
+                "type": "ogt_auto_events",
+                "parameter": [
+                    {
+                        "type": "BOOLEAN",
+                        "key": "enableOutboundClick",
+                        "value": "true"
+                    },
+                    {
+                        "type": "BOOLEAN",
+                        "key": "enableScroll",
+                        "value": "true"
+                    },
+                    {
+                        "type": "BOOLEAN",
+                        "key": "enableDownload",
+                        "value": "true"
+                    },
+                    {
+                        "type": "BOOLEAN",
+                        "key": "enableHistoryEvents",
+                        "value": "true"
+                    },
+                    {
+                        "type": "BOOLEAN",
+                        "key": "enableForm",
+                        "value": "true"
+                    },
+                    {
+                        "type": "BOOLEAN",
+                        "key": "enableVideo",
+                        "value": "true"
+                    }
+                ],
+                "fingerprint": "1798013368013"
+            },
+            {
+                "accountId": "6440132614",
+                "containerId": "329222621",
+                "gtagConfigId": "3",
+                "type": "ogt_1p_data_v2",
+                "parameter": [
+                    {
+                        "type": "BOOLEAN",
+                        "key": "isAutoEnabled",
+                        "value": "true"
+                    },
+                    {
+                        "type": "BOOLEAN",
+                        "key": "isManualEnabled",
+                        "value": "false"
+                    },
+                    {
+                        "type": "BOOLEAN",
+                        "key": "autoPhoneEnabled",
+                        "value": "true"
+                    },
+                    {
+                        "type": "LIST",
+                        "key": "autoCollectExclusionSelectors",
+                        "list": [
+                            {
+                                "type": "MAP",
+                                "map": [
+                                    {
+                                        "type": "TEMPLATE",
+                                        "key": "exclusionSelector"
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "type": "BOOLEAN",
+                        "key": "isEnabled",
+                        "value": "true"
+                    },
+                    {
+                        "type": "BOOLEAN",
+                        "key": "autoAddressEnabled",
+                        "value": "true"
+                    },
+                    {
+                        "type": "BOOLEAN",
+                        "key": "autoEmailEnabled",
+                        "value": "true"
+                    }
+                ],
+                "fingerprint": "1798013368013"
+            }
+        ]
+    }
+}

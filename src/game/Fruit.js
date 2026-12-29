@@ -1,5 +1,5 @@
-import { FRUITS, GAME_CONFIG } from './FruitData.js'
-import { createFruitModel, disposeFruitModel } from './FruitModels.js'
+import { FRUITS } from './FruitData.js'
+import { getFruitSprite } from './FruitSprites.js'
 
 function easeOutBack(t) {
   const c1 = 1.70158
@@ -17,7 +17,7 @@ export class Fruit {
     this.level = level
     this.data = FRUITS[level]
     this.body = body
-    this.mesh = createFruitModel(level, { isGhost: false })
+    this.sprite = getFruitSprite(level)
 
     this.ageMs = 0
     this.isMerging = false
@@ -25,17 +25,16 @@ export class Fruit {
 
     // Spawn/merge scale-up animation
     this.popElapsed = 0
-    this.popDuration = fromMerge ? 250 : 140
+    this.popDuration = fromMerge ? 260 : 150
 
     // Impact squash-and-stretch animation (visual only)
     this.squashStrength = 0
     this.squashPhase = 0
     this.lastSquashAt = 0
 
-    // Gentle 3D tilt/spin while airborne
-    this.baseYaw = ((id * 37) % 100) * 0.004 - 0.2
-    this.airYaw = this.baseYaw
-    this.airPitch = 0
+    this.scaleX = 1
+    this.scaleY = 1
+    this.baseScale = 1
 
     this.syncVisual(0)
   }
@@ -44,7 +43,7 @@ export class Fruit {
     const now = performance.now()
     if (now - this.lastSquashAt < 110) return
     this.lastSquashAt = now
-    const intensity = Math.min(0.17, Math.max(0.04, (speed - 1.2) * 0.018))
+    const intensity = Math.min(0.18, Math.max(0.045, (speed - 1.2) * 0.018))
     if (intensity > this.squashStrength) {
       this.squashStrength = intensity
       this.squashPhase = 0
@@ -68,41 +67,45 @@ export class Fruit {
     // Damped squash-and-stretch spring
     let sx = 1
     let sy = 1
-    let sz = 1
     if (this.squashStrength > 0.002) {
       this.squashPhase += dt * 26
       const wave = Math.sin(this.squashPhase) * this.squashStrength
       sy = 1 - wave
-      const lateral = 1 + wave * 0.55
-      sx = lateral
-      sz = lateral
+      sx = 1 + wave * 0.55
       this.squashStrength *= Math.exp(-dt * 9.5)
     } else {
       this.squashStrength = 0
     }
 
-    const r = this.data.radius * baseScale
-    this.mesh.scale.set(r * sx, r * sy, r * sz)
-
-    // Subtle airborne 3D tumble that relaxes when settled
-    if (this.body.speed > 1.3) {
-      this.airYaw += dt * 1.15 * (this.body.velocity.x >= 0 ? 1 : -1)
-      this.airPitch = Math.sin(this.ageMs * 0.006) * 0.14
-    } else {
-      this.airYaw += (this.baseYaw - this.airYaw) * Math.min(1, dt * 4)
-      this.airPitch += (0 - this.airPitch) * Math.min(1, dt * 6)
-    }
-
-    // Centered Three.js world coordinates (z = 0 gameplay plane)
-    const wx = this.body.position.x - GAME_CONFIG.width / 2
-    const wy = GAME_CONFIG.height / 2 - this.body.position.y
-
-    this.mesh.position.set(wx, wy, 0)
-    this.mesh.rotation.set(this.airPitch, this.airYaw, -this.body.angle)
+    this.baseScale = baseScale
+    this.scaleX = baseScale * sx
+    this.scaleY = baseScale * sy
   }
 
-  dispose(scene) {
-    scene.remove(this.mesh)
-    disposeFruitModel(this.mesh)
+  drawShadow(ctx) {
+    const x = this.body.position.x
+    const y = this.body.position.y
+    const r = this.data.radius * this.baseScale
+
+    ctx.save()
+    ctx.translate(x + 3, y + 6)
+    ctx.fillStyle = 'rgba(22, 16, 46, 0.22)'
+    ctx.beginPath()
+    ctx.arc(0, 0, r * 0.98, 0, Math.PI * 2)
+    ctx.fill()
+    ctx.restore()
+  }
+
+  draw(ctx) {
+    const x = this.body.position.x
+    const y = this.body.position.y
+    const size = this.sprite.logicalSize
+
+    ctx.save()
+    ctx.translate(x, y)
+    ctx.rotate(this.body.angle)
+    ctx.scale(this.scaleX, this.scaleY)
+    ctx.drawImage(this.sprite.canvas, -size / 2, -size / 2, size, size)
+    ctx.restore()
   }
 }
